@@ -1,113 +1,45 @@
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time Oh My Zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-#ZSH_THEME="fletcherm" # set by `omz`
-ZSH_THEME=""
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-DISABLE_LS_COLORS="true"
-export LS_COLORS="$(vivid generate snazzy)"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-ZSH_COMPDUMP="$ZSH_CACHE_DIR/.zcompdump"
-
-# custom plugin git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-# custom plugin: k: https://github.com/supercrabtree/k
-
-# fzf: lots of custom stuff so gets its own file
-source $XDG_CONFIG_HOME/fzf/config.zsh
-
-# custom plugin https://github.com/zsh-users/zsh-autosuggestions
-# match_prev_cmd need to have HIST_EXPIRE_DUPS_FIRST, HIST_IGNORE_DUPS, HIST_IGNORE_ALL_DUPS set off 
-ZSH_AUTOSUGGEST_STRATEGY=(match_prev_cmd history completion)
-ZSH_DISABLE_COMPFIX=true
-
-ZSH_THEME_GIT_PROMPT_CACHE=1
-
-# Plugin pj https://github.com/robbyrussell/oh-my-zsh/tree/master/plugins/pj
-#PROJECT_PATHS=('$HOME/Reps/')
-
-# use "c" "ci" for zoxide 5cd replacement
-ZOXIDE_CMD_OVERRIDE="c"
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(colored-man-pages command-not-found fzf git zoxide)
-#plugins=(colorize colored-man-pages compleat extract git pass gpg-agent ssh-agent themes zsh-autosuggestions zsh-syntax-highlighting k aliases ripgrep fzf-zsh-plugin)
-
-source $ZSH/oh-my-zsh.sh
-
-# https://github.com/junegunn/fzf/wiki/Configuring-fuzzy-completion#dedicated-completion-key
-#export FZF_COMPLETION_TRIGGER=''
-#bindkey '^T' fzf-completion
-#bindkey '^I' $fzf_default_completion
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Compilation flags
-# export ARCHFLAGS="-arch $(uname -m)"
-
-HISTFILE="$ZDOTDIR/.zsh_history"
+# History
+HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
 HISTSIZE=100000
-HIST_STAMPS="yyyy-mm-dd"
 SAVEHIST=100000
-setopt BANG_HIST                 # Treat the '!' character specially during expansion.
-setopt EXTENDED_HISTORY          # Write the history file in the ":start:elapsed;command" format.
-setopt INC_APPEND_HISTORY        # Write to the history file immediately, not when the shell exits.
-setopt SHARE_HISTORY             # Share history between all sessions.
-#setopt HIST_EXPIRE_DUPS_FIRST    # Expire duplicate entries first when trimming history.
-#setopt HIST_IGNORE_DUPS          # Don't record an entry that was just recorded again.
-#setopt HIST_IGNORE_ALL_DUPS      # Delete old recorded entry if new entry is a duplicate.
-setopt HIST_FIND_NO_DUPS         # Do not display a line previously found.
-setopt HIST_IGNORE_SPACE         # Don't record an entry starting with a space.
-setopt HIST_SAVE_NO_DUPS         # Don't write duplicate entries in the history file.
-setopt HIST_REDUCE_BLANKS        # Remove superfluous blanks before recording entry.
-setopt HIST_VERIFY               # Don't execute immediately upon history expansion.
-setopt HIST_BEEP                 # Beep when accessing nonexistent history.
+
+setopt EXTENDED_HISTORY
+setopt INC_APPEND_HISTORY
+unsetopt SHARE_HISTORY
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY
+setopt HIST_FIND_NO_DUPS
+setopt HIST_SAVE_NO_DUPS
+
+# Completion
+autoload -Uz compinit
+mkdir -p "$XDG_CACHE_HOME/zsh"
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+
+setopt AUTO_LIST
+setopt AUTO_MENU
+unsetopt MENU_COMPLETE
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
+zstyle ':completion:*:warnings' format '%F{red}-- no matches --%f'
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*'
+
+bindkey -e
+bindkey '^[[Z' reverse-menu-complete
+
+# Colors
+if command -v vivid >/dev/null; then
+  export LS_COLORS="$(vivid generate snazzy)"
+  zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+fi
+
+# fzf
+if [[ -r "$XDG_CONFIG_HOME/fzf/config.zsh" ]]; then
+  source "$XDG_CONFIG_HOME/fzf/config.zsh"
+fi
 
 # history search
 eval "$(atuin init zsh --disable-up-arrow)"
@@ -121,35 +53,11 @@ bindkey '^[[B' undefined
 # followup https://github.com/GloriousEggroll/proton-ge-custom
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
-# fnm (Fast Node Manager)
-#export PATH=$HOME/.fnm:$PATH
-#eval "$(fnm env --use-on-cd)"
-
-# NNN file manager - https://github.com/jarun/nnn/wiki/Usage
-export NNN_BMS="d:$HOME/Downloads;g:$HOME/git/" # bookmarks
-export NNN_PLUG='o:fzopen;m:nmount;x:!chmod +x $nnn'
-export NNN_ORDER="t:$HOME/Downloads;S:/usr/bin"
-export NNN_ARCHIVE="\\.(7z|a|ace|alz|arc|arj|bz|bz2|cab|cpio|deb|gz|jar|lha|lz|lzh|lzma|lzo|rar|rpm|rz|t7z|tar|tbz|tbz2|tgz|tlz|txz|tZ|tzo|war|xpi|xz|Z|zip)$"
-export NNN_FCOLORS='0000dd000000000000000000'
-stty start undef
-stty stop undef
-stty lnext undef
-
 # ranger file manager
 export RANGER_LOAD_DEFAULT_RC=false
 
-# ssh
-#export SSH_KEY_PATH="~/.ssh/id_rsa"
-
-# https://github.com/starship/starship
-eval "$(starship init zsh)"
-
-# Set personal aliases, overriding those provided by Oh My Zsh libs,
-# plugins, and themes. Aliases can be placed here, though Oh My Zsh
-# users are encouraged to define aliases within a top-level file in
-# the $ZSH_CUSTOM folder, with .zsh extension. Examples:
-# - $ZSH_CUSTOM/aliases.zsh
-# - $ZSH_CUSTOM/macos.zsh
+# Prompt https://github.com/starship/starship
+command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # Load local alias snippets, not managed by chezmoi
 if [[ -d "$HOME/.alias.d" ]]; then

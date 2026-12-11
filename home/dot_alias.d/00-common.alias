@@ -34,6 +34,7 @@ alias meteo-blanzy="curl 'https://v2d.wttr.in/46.7080,4.3941'"
 alias meteo-help='curl https://wttr.in/:help'
 
 alias m="batman"
+alias my-ip="curl -4 ifconfig.me"
 
 alias nv="nvim"
 alias n="nnn -dHRSU"
@@ -62,7 +63,7 @@ alias journalShow="sudo journalctl --no-hostname -xen10000"
 alias journalFollow="sudo journalctl --no-hostname -xfn10000"
 
 # refresh sudo timeout
-alias sudo='sudo -v;sudo '
+#alias sudo='sudo -v;sudo '
 
 alias svnup='svn up --ignore-externals'
 alias svnst='svn st --ignore-externals'

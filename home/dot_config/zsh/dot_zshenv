@@ -1,5 +1,5 @@
 #export PATH="$PATH:$HOME/go/bin:/usr/local/go/bin:$HOME/.local/bin"
-export PATH="/usr/lib/colorgcc/bin/:$HOME/.local/bin:$PATH:$HOME/bin:$HOME/bin/scripts"
+export PATH="/usr/lib/colorgcc/bin/:$HOME/.local/bin:$PATH:$HOME/bin:$HOME/Repos/laptop-admin/scripts:$HOME/bin/scripts"
 
 export CCACHE_PATH="/usr/bin"
 
